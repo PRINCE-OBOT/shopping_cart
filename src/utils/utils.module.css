@@ -1,0 +1,14 @@
+.fl_sb {
+  display: flex;
+  justify-content: space-between;
+}
+
+.primary {
+  color: var(--sec-accent);
+  background-color: var(--pri-accent);
+}
+
+.secondary {
+  color: var(--pri-accent);
+  background-color: var(--sec-accent);
+}
