@@ -23,7 +23,26 @@ describe("Header Navigation", () => {
     expect(heroPage).toBeInTheDocument();
   });
 
-  it("Display Shop Page on click", async () => {
+  it("Display Hero page when logo is clicked", async () => {
+    const router = createMemoryRouter(routes, {
+      initialEntries: ["/shop"]
+    });
+
+    render(
+      <RouterProvider router={router}>
+        <App />
+      </RouterProvider>
+    );
+
+    const logo = screen.getByTestId("logo");
+
+    await userEvent.click(logo);
+
+    const heroPage = screen.getByTestId("hero_page");
+    expect(heroPage).toBeInTheDocument();
+  });
+
+  it("Display Shop Page when shop is clicked", async () => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/"]
     });
@@ -42,7 +61,7 @@ describe("Header Navigation", () => {
     expect(shopPage).toBeInTheDocument();
   });
 
-  it("Display Cart Page on click", async () => {
+  it("Display Cart Page when cart is clicked", async () => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/"]
     });

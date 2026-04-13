@@ -6,7 +6,7 @@ export default function Header() {
   return (
     <>
       <header className={styles.heading}>
-        <div>
+        <NavLink to="/" data-testid="logo">
           <svg
             width="120"
             height="120"
@@ -33,7 +33,8 @@ export default function Header() {
               strokeLinecap="round"
             />
           </svg>
-        </div>
+        </NavLink>
+
         <nav className={styles.nav}>
           <NavLink to="/">
             <svg
