@@ -35,7 +35,54 @@ export default function Header() {
           </svg>
         </div>
         <nav className={styles.nav}>
-          <NavLink to="/">Home</NavLink>
+          <NavLink to="/">
+            <svg
+              width="120"
+              height="120"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className={styles.icon}
+            >
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+
+              <path
+                d="M7 11L12 7L17 11"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <rect
+                x="7"
+                y="11"
+                width="10"
+                height="7"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+
+              <rect
+                x="10"
+                y="14"
+                width="4"
+                height="4"
+                rx="1"
+                fill="currentColor"
+              />
+            </svg>
+            Home
+          </NavLink>
           <NavLink to="shop">
             <svg
               width="120"
