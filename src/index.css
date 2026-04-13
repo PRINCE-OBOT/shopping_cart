@@ -121,6 +121,9 @@ body {
 
 #root {
   width: min(100%, 1300px);
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   margin: 0 auto 0;
 }
 

@@ -45,16 +45,6 @@ export default function Header() {
               xmlns="http://www.w3.org/2000/svg"
               className={styles.icon}
             >
-              <rect
-                x="3"
-                y="3"
-                width="18"
-                height="18"
-                rx="5"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-
               <path
                 d="M7 11L12 7L17 11"
                 stroke="currentColor"
@@ -93,8 +83,6 @@ export default function Header() {
               xmlns="http://www.w3.org/2000/svg"
               className={styles.icon}
             >
-              <rect x="3" y="3" width="18" height="18" rx="5" strokeWidth="2" />
-
               <path
                 d="M6 8H18"
                 stroke="currentColor"

@@ -1,5 +1,9 @@
+.fl_sb {
+  display: flex;
+  justify-content: space-between;
+}
 .heading {
-  composes: fl_sb from "../../utils/utils.module.css";
+  composes: fl_sb;
   composes: primary from "../../utils/utils.module.css";
   align-items: center;
   padding: var(--sz-sm) var(--sz-xlg) var(--sz-sm) var(--sz-sm);
@@ -26,7 +30,7 @@
     align-items: center;
     gap: var(--sz-xsm);
     transition: 300ms;
-    
+
     &:hover {
       color: var(--logo-clr);
       scale: 0.97;

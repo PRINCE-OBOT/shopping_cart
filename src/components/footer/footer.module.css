@@ -1,0 +1,41 @@
+.fl_cl {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer_section {
+  composes: fl_cl;
+  row-gap: var(--sz-sm);
+
+  align-items: center;
+  color: white;
+  padding-bottom: var(--sz-lg);
+
+  a {
+    text-decoration: underline;
+    color: var(--white);
+  }
+}
+
+.photo_credit,
+.social_handle {
+  display: flex;
+  align-items: center;
+}
+
+.photo_credit {
+  gap: var(--sz-xsm);
+}
+
+.social_handle {
+  a {
+    display: flex;
+    align-items: center;
+    column-gap: var(--sz-xsm);
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}

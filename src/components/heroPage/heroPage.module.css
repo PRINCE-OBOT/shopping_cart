@@ -1,0 +1,40 @@
+.fl_cl {
+  display: flex;
+  flex-direction: column;
+}
+
+.heroPage_section {
+  composes: fl_cl;
+
+  background:
+    linear-gradient(90deg, var(--black), transparent),
+    url(../../assets/imgs/hero_page_image.jpg) 0 0 / cover;
+  flex: 1;
+}
+
+.top {
+  composes: fl_cl;
+  flex: 1;
+  justify-content: center;
+  row-gap: var(--sz-lg);
+  padding-left: 100px;
+}
+
+.heading {
+  font-size: 3.5rem;
+  color: var(--transparent-white-xsm);
+}
+
+.heading_more_detail {
+  color: var(--white);
+}
+
+.shop_now_btn {
+  composes: primary from "../../utils/utils.module.css";
+  padding: var(--sz-sm) 0;
+  text-align: center;
+  border-radius: var(--sz-xsm);
+  border: 1px solid var(--white);
+  box-shadow: var(--bx-shadow);
+  max-width: 200px;
+}
