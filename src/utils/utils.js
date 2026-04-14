@@ -16,20 +16,18 @@ export const getId = (e, attr = "data-shop-item-id") => {
   return elemWithShotItemId.getAttribute(attr);
 };
 
-export function decrementAddedItem(addedItem) {
-  return addedItem === 0 ? addedItem : addedItem - 1;
+export function decrementAddedItemCount(addedItemCount) {
+  return addedItemCount === 0 ? addedItemCount : addedItemCount - 1;
 }
 
-export function incrementAddedItem(addedItem) {
-
-  return addedItem + 1;
+export function incrementAddedItemCount(addedItemCount) {
+  return addedItemCount + 1;
 }
 
-export function updateItemWithId(id, items, cb) {
+export function updateItem(id, items, cb) {
   return items.map((item) => {
     if (item.id === id) {
-      const addedItem = item.addedItem;
-      item.addedItem = cb(addedItem);
+      return { ...item, addedItemCount: cb(item.addedItemCount) };
     }
     return item;
   });
@@ -38,11 +36,13 @@ export function updateItemWithId(id, items, cb) {
 export function updatedInputValue(e) {
   let updatedValue = getUpdatedInputValue(e);
 
-  return function modifyAddedItem() {
-    const noStartWithZeroPattern = /^0([0-9])/g;
+  return function modifyAddedItemCount() {
+    const noStartWithZeroPattern = /^0([1-9])/g;
     if (updatedValue.match(noStartWithZeroPattern)) {
       updatedValue = updatedValue.replace(noStartWithZeroPattern, "$1");
     }
-    return updatedValue;
+
+    return updatedValue === "" ? 0 : parseInt(updatedValue);
   };
 }
+

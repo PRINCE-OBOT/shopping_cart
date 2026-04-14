@@ -7,7 +7,7 @@
   composes: fl_cl;
 
   background:
-    linear-gradient(90deg, var(--black), transparent),
+    linear-gradient(90deg,  var(--black) min(80%, 200px), transparent),
     url(../../assets/imgs/hero_page_image.jpg) 0 0 / cover;
   flex: 1;
 }
