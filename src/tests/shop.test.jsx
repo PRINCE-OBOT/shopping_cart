@@ -1,10 +1,11 @@
-import { getByRole, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import userEvent from "@testing-library/user-event";
 
 import routes from "../routes";
 import App from "../App";
+import { getId } from "../utils/utils";
 
 describe("Validate modifying added item count using input", () => {
   it("Accept only number", async () => {
@@ -95,7 +96,7 @@ describe("Decrement added item count", () => {
 });
 
 describe("Increment added item count", () => {
-  it.only("Should increment", async () => {
+  it("Should increment", async () => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/shop"]
     });
@@ -111,5 +112,40 @@ describe("Increment added item count", () => {
     await userEvent.click(btnDecrement);
 
     expect(input.value).toBe("5");
+  });
+});
+
+describe("Add item to cart", () => {
+  it("Toggle add item to cart", async () => {
+    const router = createMemoryRouter(routes, {
+      initialEntries: ["/shop"]
+    });
+    const { getByTestId } = render(
+      <RouterProvider router={router}>
+        <App />
+      </RouterProvider>
+    );
+
+    const addToCart = getByTestId("add_to_cart_0");
+    await userEvent.click(addToCart);
+
+    expect(addToCart.textContent).toBe("Remove from Cart");
+  });
+  
+  it("Toggle remove item from cart", async () => {
+    const router = createMemoryRouter(routes, {
+      initialEntries: ["/shop"]
+    });
+    const { getByTestId } = render(
+      <RouterProvider router={router}>
+        <App />
+      </RouterProvider>
+    );
+
+    const addToCart = getByTestId("add_to_cart_0");
+    await userEvent.click(addToCart);
+    await userEvent.click(addToCart);
+
+    expect(addToCart.textContent).toBe("Add to Cart");
   });
 });

@@ -8,6 +8,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
   gap: var(--sz-lg);
+  justify-content: center;
 }
 
 .shop_item_img_wrapper {

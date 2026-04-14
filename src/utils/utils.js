@@ -24,10 +24,14 @@ export function incrementAddedItemCount(addedItemCount) {
   return addedItemCount + 1;
 }
 
-export function updateItem(id, items, cb) {
+export function addItemToCart(isItemAddedToCart) {
+  return isItemAddedToCart ? false : true;
+}
+
+export function updateItem(id, items, cb, key = "addedItemCount") {
   return items.map((item) => {
     if (item.id === id) {
-      return { ...item, addedItemCount: cb(item.addedItemCount) };
+      return { ...item, [key]: cb(item[key]) };
     }
     return item;
   });
@@ -45,4 +49,3 @@ export function updatedInputValue(e) {
     return updatedValue === "" ? 0 : parseInt(updatedValue);
   };
 }
-
