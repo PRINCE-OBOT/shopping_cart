@@ -63,7 +63,12 @@ export default function Shop() {
                 </p>
               </div>
               <div className={styles.shop_item_action_wrapper}>
-                <button onClick={handleDecrementAddedItemCount}>-</button>
+                <button
+                  data-testid={`decrement_add_item_${index}`}
+                  onClick={handleDecrementAddedItemCount}
+                >
+                  -
+                </button>
                 <input
                   type="text"
                   value={addedItemCount}
@@ -71,8 +76,15 @@ export default function Shop() {
                   data-testid={`display_add_item_${index}`}
                   onChange={handleModifyAddedItemCount}
                 />
-                <button onClick={handleIncrementAddedItemCount}>+</button>
-                <button onClick={() => ""}>Add to Cart</button>
+                <button
+                  data-testid={`increment_add_item_${index}`}
+                  onClick={handleIncrementAddedItemCount}
+                >
+                  +
+                </button>
+                <button data-testid={`add_to_cart${index}`} onClick={() => ""}>
+                  Add to Cart
+                </button>
               </div>
             </li>
           ))}
