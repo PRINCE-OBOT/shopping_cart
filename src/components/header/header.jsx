@@ -48,9 +48,9 @@ export default function Header() {
               <path
                 d="M7 11L12 7L17 11"
                 stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
 
               <rect
@@ -60,7 +60,7 @@ export default function Header() {
                 height="7"
                 rx="2"
                 stroke="currentColor"
-                stroke-width="2"
+                strokeWidth="2"
               />
 
               <rect

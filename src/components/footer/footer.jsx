@@ -4,10 +4,14 @@ export function Footer() {
   return (
     <footer className={styles.footer_section}>
       <div className={styles.photo_credit}>
-        <p>Photo by</p>
-        <a href="https://unsplash.com/@mikepetrucci" target="_blank">Mike Petrucci</a>
-        <p>on</p> 
-        <a href="https://unsplash.com" target="_blank">Unsplash</a>
+        Photo by
+        <a href="https://unsplash.com/@mikepetrucci" target="_blank">
+          Mike Petrucci
+        </a>
+        on
+        <a href="https://unsplash.com" target="_blank">
+          Unsplash
+        </a>
       </div>
       <div className={styles.social_handle}>
         <a href="https://github.com/prince-obot/shopping_cart" target="_blank">
