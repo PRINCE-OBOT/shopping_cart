@@ -1,6 +1,14 @@
 import styles from "./shop.module.css";
 
-import { getUpdatedInputValue, setId } from "../../utils/utils";
+import {
+  decrementAddedItem,
+  getId,
+  getUpdatedInputValue,
+  incrementAddedItem,
+  setId,
+  updatedInputValue,
+  updateItemWithId
+} from "../../utils/utils";
 import { Button } from "../button/button";
 import { useState } from "react";
 
@@ -9,28 +17,36 @@ const currencySymbol = "$";
 const shopItemList = setId([
   {
     title: "Versace",
-    desc: "For the taste of time",
-    amt: 40
+    addedItem: 0,
+    amt: 40,
+    desc: "For the taste of time"
   },
   {
     title: "Gucci",
-    desc: "hour",
-    amt: 90
+    addedItem: 0,
+    amt: 90,
+    desc: "hour"
   }
 ]);
 
+
+
 export default function Shop() {
-  const [inputValue, setInputValue] = useState("");
+  const [shopItem, setShopItem] = useState(shopItemList);
 
-  function handleOnInputChange(e) {
-    let updateValue = getUpdatedInputValue(e);
+  function handleModifyAddedItem(e) {
+    // After updating the input value, `updatedInputValue` will return a callback `modifyAddedItem`
+    // that will return the updated value to the shop item list
+    const modifyAddedItem = updatedInputValue(e);
+    setShopItem(updateItemWithId(getId(e), shopItem, modifyAddedItem));
+  }
 
-    const noStartWithZeroPattern = /^0([0-9])/g;
-    if (updateValue.match(noStartWithZeroPattern)) {
-      updateValue = updateValue.replace(noStartWithZeroPattern, "$1");
-    }
+  function handleDecrementAddedItem(e) {
+    setShopItem(updateItemWithId(getId(e), shopItem, decrementAddedItem));
+  }
 
-    setInputValue(updateValue);
+  function handleIncrementAddedItem(e) {
+    setShopItem(updateItemWithId(getId(e), shopItem, incrementAddedItem));
   }
 
   return (
@@ -38,8 +54,8 @@ export default function Shop() {
       <div className={styles.shop_hero_page}>Top</div>
       <div>
         <div className={styles.shop_item_wrapper}>
-          {shopItemList.map(({ id, title, amt }) => (
-            <li key={id} className={styles.shop_item}>
+          {shopItem.map(({ id, title, amt, addedItem }) => (
+            <li key={id} data-shop-item-id={id} className={styles.shop_item}>
               <div className={styles.shop_item_img_wrapper}>{title}</div>
               <div className={styles.shop_item_info_wrapper}>
                 <p className={styles.shop_item_title}>{title}</p>
@@ -49,14 +65,15 @@ export default function Shop() {
                 </p>
               </div>
               <div className={styles.shop_item_action_wrapper}>
-                <Button text="-"></Button>
+                <button onClick={handleDecrementAddedItem}>-</button>
                 <input
                   type="number"
-                  value={inputValue}
-                  onChange={handleOnInputChange}
+                  value={addedItem}
+                  data-display-added-item
+                  onChange={handleModifyAddedItem}
                 />
-                <Button text="+"></Button>
-                <Button text="Add to Cart"></Button>
+                <button onClick={handleIncrementAddedItem}>+</button>
+                <button onClick={() => ""}>Add to Cart</button>
               </div>
             </li>
           ))}
