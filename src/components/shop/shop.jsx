@@ -4,7 +4,6 @@ import {
   addItemToCart,
   decrementAddedItemCount,
   getId,
-  getUpdatedInputValue,
   incrementAddedItemCount,
   setId,
   updatedInputValue,
@@ -58,7 +57,10 @@ export default function Shop() {
 
   return (
     <section data-testid="shop_page">
-      <div className={styles.shop_hero_page}>Top</div>
+      <div className={styles.shop_hero_page}>
+        <h2 className={styles.summer}>Summer</h2>
+        <h2 className={styles.collection}>The year collection</h2>
+      </div>
       <div>
         <div className={styles.shop_item_wrapper}>
           {shopItem.map(
