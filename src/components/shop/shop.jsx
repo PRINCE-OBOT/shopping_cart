@@ -1,5 +1,7 @@
 import styles from "./shop.module.css";
 
+import { Minus, House, Plus } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import {
   addItemToCart,
@@ -80,7 +82,7 @@ export default function Shop() {
                   </div>
                   <div className={styles.shop_item_info_wrapper}>
                     <p className={styles.shop_item_title}>{title}</p>
-                    <p className={styles.shop_item_amt}>
+                    <p className={styles.shop_item_price}>
                       {currencySymbol}
                       {price}
                     </p>
@@ -93,7 +95,7 @@ export default function Shop() {
                           handleModifyAddedItemCount(e, decrementAddedItemCount)
                         }
                       >
-                        -
+                        <Minus stroke="black"/>
                       </button>
                       {isAddedItemCountClick ? (
                         <input
@@ -139,7 +141,7 @@ export default function Shop() {
                           handleModifyAddedItemCount(e, incrementAddedItemCount)
                         }
                       >
-                        +
+                        <Plus stroke="black"/>
                       </button>
                     </div>
                     <button

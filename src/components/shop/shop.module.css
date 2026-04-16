@@ -72,36 +72,50 @@
 
   * {
     border-radius: 0;
-    background-color: var(--transparent-black-xsm);
     border: none;
-    padding: var(--sz-xsm) var(--sz-lg);
     color: var(--white);
   }
+
+  button{
+    background-color: transparent;
+  }
+  
   .display_added_item_count,
   .inp_added_item_count {
+    background-color: var(--transparent-black-xsm);
     border-left: 1px solid var(--white);
     border-right: 1px solid var(--white);
     width: 60px;
+    height: 30px;
     display: flex;
     justify-content: center;
     align-items: center;
+    font-size: 0.9rem;
   }
 
   .inp_added_item_count {
-    background-color: var(--white);
-    color: var(--transparent-black-xsm);
-
+    
     &:focus {
+      background-color: var(--white);
+      color: var(--transparent-black-xsm);
       outline: none;
     }
   }
+}
+
+.shop_item_title{
+  font-size: 0.9rem;
+}
+
+.shop_item_price{
+  font-weight: 900;
 }
 
 .add_to_cart_btn {
   background-color: var(--pri-accent);
   color: var(--white);
   border: none;
-  padding: 7px var(--sz-sm);
+  padding: 9px var(--sz-sm);
   border-radius: var(--sz-xsm);
   cursor: pointer;
   text-wrap: nowrap;
