@@ -40,7 +40,6 @@ export function addItemToCart(isItemAddedToCart) {
 }
 
 export function updateItem(id, items, cb, key = "addedItemCount") {
-  console.log(id);
   return items.map((item) => {
     if (item.id === id) {
       return { ...item, [key]: cb(item[key]) };
@@ -50,18 +49,20 @@ export function updateItem(id, items, cb, key = "addedItemCount") {
 }
 
 export function updatedInputValue(e) {
-  let updatedValue = getUpdatedInputValue(e);
+  let updatedValue = getUpdatedInputValue(e).trim('');
 
   return function modifyAddedItemCount(addedItemCount) {
+    if (updatedValue === "") return 0;
+
     const noStartWithZeroPattern = /^0([1-9])/g;
     if (updatedValue.match(noStartWithZeroPattern)) {
       updatedValue = updatedValue.replace(noStartWithZeroPattern, "$1");
     }
 
     const parseUpdatedValue = parseInt(updatedValue);
-    if(Number.isNaN(parseUpdatedValue)) return addedItemCount
 
-    return updatedValue === "" ? 0 : parseUpdatedValue;
+    if(Number.isNaN(parseUpdatedValue)) return addedItemCount
+    return parseUpdatedValue;
   };
 }
 

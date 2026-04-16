@@ -14,9 +14,10 @@ import {
 
 const currencySymbol = "$";
 
-
 export default function Shop() {
   const [shopItem, setShopItem] = useState([]);
+  const [isDisplayAddedItemCountClick, setIsDisplayAddedItemCountClick] =
+    useState(false);
 
   useEffect(() => {
     fetchData("https://fakestoreapi.com/products?limit=3")
@@ -35,6 +36,10 @@ export default function Shop() {
   ) => {
     setShopItem(updateItem(getId(e), shopItem, modifierCallback, key));
   };
+
+  function handleIsDisplayAddedItemCountClick() {
+    setIsDisplayAddedItemCountClick((prev) => !prev);
+  }
 
   return (
     <section data-testid="shop_page">
@@ -70,37 +75,51 @@ export default function Shop() {
                     </p>
                   </div>
                   <div className={styles.shop_item_action_wrapper}>
+                    <div className={styles.inc_and_dec_wrapper}>
+                      <button
+                        data-testid={`decrement_add_item_${index}`}
+                        onClick={(e) =>
+                          handleModifyAddedItemCount(e, decrementAddedItemCount)
+                        }
+                      >
+                        -
+                      </button>
+                      {isDisplayAddedItemCountClick ? (
+                        <input
+                          type="text"
+                          className={styles.inp_added_item_count}
+                          value={addedItemCount}
+                          data-display-added-item
+                          data-testid={`input_add_item_${index}`}
+                          onChange={(e) => {
+                            // After updating the input value, `updatedInputValue` will return a callback `modifyAddedItem`
+                            // that will return the updated value to the shop item list
+                            const modifyAddedItemCount = updatedInputValue(e);
+                            handleModifyAddedItemCount(e, modifyAddedItemCount);
+                          }}
+                          onBlur={handleIsDisplayAddedItemCountClick}
+                        />
+                      ) : (
+                        <p
+                          className={styles.display_added_item_count}
+                          data-testid={`display_add_item_${index}`}
+                          onClick={handleIsDisplayAddedItemCountClick}
+                        >
+                          {addedItemCount}
+                        </p>
+                      )}
+
+                      <button
+                        data-testid={`increment_add_item_${index}`}
+                        onClick={(e) =>
+                          handleModifyAddedItemCount(e, incrementAddedItemCount)
+                        }
+                      >
+                        +
+                      </button>
+                    </div>
                     <button
-                      data-testid={`decrement_add_item_${index}`}
-                      onClick={(e) =>
-                        handleModifyAddedItemCount(e, decrementAddedItemCount)
-                      }
-                    >
-                      -
-                    </button>
-                    <input
-                      type="text"
-                      className={styles.display_added_item_input}
-                      value={addedItemCount}
-                      data-display-added-item
-                      data-testid={`display_add_item_${index}`}
-                      onChange={(e) => {
-                        // After updating the input value, `updatedInputValue` will return a callback `modifyAddedItem`
-                        // that will return the updated value to the shop item list
-                        const modifyAddedItemCount = updatedInputValue(e);
-                        handleModifyAddedItemCount(e, modifyAddedItemCount);
-                      }}
-                    />
-                    <button
-                      data-testid={`increment_add_item_${index}`}
-                      onClick={(e) =>
-                        handleModifyAddedItemCount(e, incrementAddedItemCount)
-                      }
-                    >
-                      +
-                    </button>
-                    <button
-                    className={styles.add_to_cart_btn}
+                      className={styles.add_to_cart_btn}
                       data-testid={`add_to_cart_${index}`}
                       onClick={(e) => {
                         handleModifyAddedItemCount(
