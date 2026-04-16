@@ -76,10 +76,15 @@
     color: var(--white);
   }
 
-  button{
+  button {
     background-color: transparent;
+    transition: scale 0.2s ease;
+
+    &:hover {
+      scale: 0.8;
+    }
   }
-  
+
   .display_added_item_count,
   .inp_added_item_count {
     background-color: var(--transparent-black-xsm);
@@ -94,7 +99,8 @@
   }
 
   .inp_added_item_count {
-    
+    transition: 200ms;
+
     &:focus {
       background-color: var(--white);
       color: var(--transparent-black-xsm);
@@ -103,11 +109,11 @@
   }
 }
 
-.shop_item_title{
+.shop_item_title {
   font-size: 0.9rem;
 }
 
-.shop_item_price{
+.shop_item_price {
   font-weight: 900;
 }
 
@@ -119,4 +125,12 @@
   border-radius: var(--sz-xsm);
   cursor: pointer;
   text-wrap: nowrap;
+}
+
+.loading_shop_item_wrapper{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
+  font-weight: 900;
 }

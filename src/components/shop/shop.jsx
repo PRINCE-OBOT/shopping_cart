@@ -1,6 +1,6 @@
 import styles from "./shop.module.css";
 
-import { Minus, House, Plus } from "lucide-react";
+import { Minus, House, Plus, LoaderCircle } from "lucide-react";
 
 import { useEffect, useState } from "react";
 import {
@@ -95,7 +95,7 @@ export default function Shop() {
                           handleModifyAddedItemCount(e, decrementAddedItemCount)
                         }
                       >
-                        <Minus stroke="black"/>
+                        <Minus stroke="black" />
                       </button>
                       {isAddedItemCountClick ? (
                         <input
@@ -141,7 +141,7 @@ export default function Shop() {
                           handleModifyAddedItemCount(e, incrementAddedItemCount)
                         }
                       >
-                        <Plus stroke="black"/>
+                        <Plus stroke="black" />
                       </button>
                     </div>
                     <button
@@ -162,7 +162,39 @@ export default function Shop() {
               )
             )
           ) : (
-            <div>Loading</div>
+            <div className={styles.loading_shop_item_wrapper}>
+
+              <svg
+                width="48"
+                height="48"
+                viewBox="0 0 50 50"
+                xmlns="http://www.w3.org/2000/svg"
+                class="loading-address-data hide"
+                data-loading-address-data="icon"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                  fill="none"
+                  stroke="var(--pri-accent"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray="90 60"
+                  class="circle"
+                >
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 25 25"
+                    to="360 25 25"
+                    dur="500ms"
+                    repeatCount="indefinite"
+                  />
+                </circle>
+              </svg>
+              Loading Shop item...
+            </div>
           )}
         </div>
       </div>
