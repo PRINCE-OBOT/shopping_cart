@@ -8,6 +8,7 @@ import {
   fetchData,
   getId,
   incrementAddedItemCount,
+  toggleIsAddedItemCount,
   updatedInputValue,
   updateItem
 } from "../../utils/utils";
@@ -16,8 +17,6 @@ const currencySymbol = "$";
 
 export default function Shop() {
   const [shopItem, setShopItem] = useState([]);
-  const [isDisplayAddedItemCountClick, setIsDisplayAddedItemCountClick] =
-    useState(false);
 
   useEffect(() => {
     fetchData("https://fakestoreapi.com/products?limit=3")
@@ -41,6 +40,10 @@ export default function Shop() {
     setIsDisplayAddedItemCountClick((prev) => !prev);
   }
 
+  const focusInputRef = (input) => {
+    if (input) input.focus();
+  };
+
   return (
     <section data-testid="shop_page">
       <div className={styles.shop_hero_page}>
@@ -52,7 +55,15 @@ export default function Shop() {
           {shopItem.length ? (
             shopItem.map(
               (
-                { id, title, price, addedItemCount, image, isItemAddedToCart },
+                {
+                  id,
+                  title,
+                  price,
+                  addedItemCount,
+                  image,
+                  isItemAddedToCart,
+                  isAddedItemCountClick
+                },
                 index
               ) => (
                 <li
@@ -84,12 +95,13 @@ export default function Shop() {
                       >
                         -
                       </button>
-                      {isDisplayAddedItemCountClick ? (
+                      {isAddedItemCountClick ? (
                         <input
                           type="text"
                           className={styles.inp_added_item_count}
                           value={addedItemCount}
                           data-display-added-item
+                          ref={focusInputRef}
                           data-testid={`input_add_item_${index}`}
                           onChange={(e) => {
                             // After updating the input value, `updatedInputValue` will return a callback `modifyAddedItem`
@@ -97,13 +109,25 @@ export default function Shop() {
                             const modifyAddedItemCount = updatedInputValue(e);
                             handleModifyAddedItemCount(e, modifyAddedItemCount);
                           }}
-                          onBlur={handleIsDisplayAddedItemCountClick}
+                          onBlur={(e) => {
+                            handleModifyAddedItemCount(
+                              e,
+                              toggleIsAddedItemCount,
+                              "isAddedItemCountClick"
+                            );
+                          }}
                         />
                       ) : (
                         <p
                           className={styles.display_added_item_count}
                           data-testid={`display_add_item_${index}`}
-                          onClick={handleIsDisplayAddedItemCountClick}
+                          onClick={(e) => {
+                            handleModifyAddedItemCount(
+                              e,
+                              toggleIsAddedItemCount,
+                              "isAddedItemCountClick"
+                            );
+                          }}
                         >
                           {addedItemCount}
                         </p>

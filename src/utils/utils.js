@@ -11,6 +11,7 @@ export const addOtherProperty = (productData) => {
       ...data,
       id: crypto.randomUUID(),
       addedItemCount: 0,
+      isAddedItemCountClick: false,
       isItemAddedToCart: false
     };
   });
@@ -31,6 +32,10 @@ export function decrementAddedItemCount(addedItemCount) {
   return addedItemCount === 0 ? addedItemCount : addedItemCount - 1;
 }
 
+export function toggleIsAddedItemCount(isAddedItemCountClick) {
+  return !isAddedItemCountClick;
+}
+
 export function incrementAddedItemCount(addedItemCount) {
   return addedItemCount + 1;
 }
@@ -49,7 +54,7 @@ export function updateItem(id, items, cb, key = "addedItemCount") {
 }
 
 export function updatedInputValue(e) {
-  let updatedValue = getUpdatedInputValue(e).trim('');
+  let updatedValue = getUpdatedInputValue(e).trim("");
 
   return function modifyAddedItemCount(addedItemCount) {
     if (updatedValue === "") return 0;
@@ -61,7 +66,7 @@ export function updatedInputValue(e) {
 
     const parseUpdatedValue = parseInt(updatedValue);
 
-    if(Number.isNaN(parseUpdatedValue)) return addedItemCount
+    if (Number.isNaN(parseUpdatedValue)) return addedItemCount;
     return parseUpdatedValue;
   };
 }
