@@ -1,59 +1,40 @@
 import styles from "./shop.module.css";
 
+import { useEffect, useState } from "react";
 import {
   addItemToCart,
+  addOtherProperty,
   decrementAddedItemCount,
+  fetchData,
   getId,
   incrementAddedItemCount,
-  setId,
   updatedInputValue,
   updateItem
 } from "../../utils/utils";
-import { Button } from "../button/button";
-import { useState } from "react";
 
 const currencySymbol = "$";
 
-const shopItemList = setId([
-  {
-    title: "Versace",
-    addedItemCount: 0,
-    amt: 40,
-    isItemAddedToCart: false,
-    desc: "For the taste of time"
-  },
-  {
-    title: "Gucci",
-    addedItemCount: 0,
-    amt: 90,
-    isItemAddedToCart: false,
-    desc: "hour"
-  }
-]);
 
 export default function Shop() {
-  const [shopItem, setShopItem] = useState(shopItemList);
+  const [shopItem, setShopItem] = useState([]);
 
-  function handleModifyAddedItemCount(e) {
-    // After updating the input value, `updatedInputValue` will return a callback `modifyAddedItem`
-    // that will return the updated value to the shop item list
-    const modifyAddedItemCount = updatedInputValue(e);
-    setShopItem(updateItem(getId(e), shopItem, modifyAddedItemCount));
-  }
+  useEffect(() => {
+    fetchData("https://fakestoreapi.com/products?limit=3")
+      .then((productData) => {
+        setShopItem(addOtherProperty(productData));
+      })
+      .catch((error) => {
+        console.error("Error fetching product data:", error);
+      });
+  }, []);
 
-  function handleDecrementAddedItemCount(e) {
-    setShopItem(updateItem(getId(e), shopItem, decrementAddedItemCount));
-  }
-
-  function handleIncrementAddedItemCount(e) {
-    setShopItem(updateItem(getId(e), shopItem, incrementAddedItemCount));
-  }
-
-  function handleAddToCart(e) {
-    setShopItem(
-      updateItem(getId(e), shopItem, addItemToCart, "isItemAddedToCart")
-    );
-  }
+  const handleModifyAddedItemCount = (
+    e,
+    modifierCallback,
+    key = "addedItemCount"
+  ) => {
+    setShopItem(updateItem(getId(e), shopItem, modifierCallback, key));
+  };
 
   return (
     <section data-testid="shop_page">
@@ -63,46 +44,80 @@ export default function Shop() {
       </div>
       <div>
         <div className={styles.shop_item_wrapper}>
-          {shopItem.map(
-            ({ id, title, amt, addedItemCount, isItemAddedToCart }, index) => (
-              <li key={id} data-shop-item-id={id} className={styles.shop_item}>
-                <div className={styles.shop_item_img_wrapper}>{title}</div>
-                <div className={styles.shop_item_info_wrapper}>
-                  <p className={styles.shop_item_title}>{title}</p>
-                  <p className={styles.shop_item_amt}>
-                    {currencySymbol}
-                    {amt}
-                  </p>
-                </div>
-                <div className={styles.shop_item_action_wrapper}>
-                  <button
-                    data-testid={`decrement_add_item_${index}`}
-                    onClick={handleDecrementAddedItemCount}
-                  >
-                    -
-                  </button>
-                  <input
-                    type="text"
-                    value={addedItemCount}
-                    data-display-added-item
-                    data-testid={`display_add_item_${index}`}
-                    onChange={handleModifyAddedItemCount}
-                  />
-                  <button
-                    data-testid={`increment_add_item_${index}`}
-                    onClick={handleIncrementAddedItemCount}
-                  >
-                    +
-                  </button>
-                  <button
-                    data-testid={`add_to_cart_${index}`}
-                    onClick={handleAddToCart}
-                  >
-                    {isItemAddedToCart ? "Remove from" : "Add to"} Cart
-                  </button>
-                </div>
-              </li>
+          {shopItem.length ? (
+            shopItem.map(
+              (
+                { id, title, price, addedItemCount, image, isItemAddedToCart },
+                index
+              ) => (
+                <li
+                  key={id}
+                  data-shop-item-id={id}
+                  className={styles.shop_item}
+                >
+                  <div className={styles.shop_item_img_wrapper}>
+                    <img
+                      className={styles.shop_item_img}
+                      src={image}
+                      alt={title}
+                    />
+                  </div>
+                  <div className={styles.shop_item_info_wrapper}>
+                    <p className={styles.shop_item_title}>{title}</p>
+                    <p className={styles.shop_item_amt}>
+                      {currencySymbol}
+                      {price}
+                    </p>
+                  </div>
+                  <div className={styles.shop_item_action_wrapper}>
+                    <button
+                      data-testid={`decrement_add_item_${index}`}
+                      onClick={(e) =>
+                        handleModifyAddedItemCount(e, decrementAddedItemCount)
+                      }
+                    >
+                      -
+                    </button>
+                    <input
+                      type="text"
+                      className={styles.display_added_item_input}
+                      value={addedItemCount}
+                      data-display-added-item
+                      data-testid={`display_add_item_${index}`}
+                      onChange={(e) => {
+                        // After updating the input value, `updatedInputValue` will return a callback `modifyAddedItem`
+                        // that will return the updated value to the shop item list
+                        const modifyAddedItemCount = updatedInputValue(e);
+                        handleModifyAddedItemCount(e, modifyAddedItemCount);
+                      }}
+                    />
+                    <button
+                      data-testid={`increment_add_item_${index}`}
+                      onClick={(e) =>
+                        handleModifyAddedItemCount(e, incrementAddedItemCount)
+                      }
+                    >
+                      +
+                    </button>
+                    <button
+                    className={styles.add_to_cart_btn}
+                      data-testid={`add_to_cart_${index}`}
+                      onClick={(e) => {
+                        handleModifyAddedItemCount(
+                          e,
+                          addItemToCart,
+                          "isItemAddedToCart"
+                        );
+                      }}
+                    >
+                      {isItemAddedToCart ? "Remove from" : "Add to"} Cart
+                    </button>
+                  </div>
+                </li>
+              )
             )
+          ) : (
+            <div>Loading</div>
           )}
         </div>
       </div>

@@ -5,15 +5,26 @@ export const setId = (lists) => {
   });
 };
 
+export const addOtherProperty = (productData) => {
+  return productData.map((data) => {
+    return {
+      ...data,
+      id: crypto.randomUUID(),
+      addedItemCount: 0,
+      isItemAddedToCart: false
+    };
+  });
+};
+
 export function getUpdatedInputValue(e) {
   return e.target.value;
 }
 
 export const getId = (e, attr = "data-shop-item-id") => {
   const target = e.target;
-  const elemWithShotItemId = target.closest(`[${attr}]`);
-  if (!elemWithShotItemId) return;
-  return elemWithShotItemId.getAttribute(attr);
+  const elemWithShopItemId = target.closest(`[${attr}]`);
+  if (!elemWithShopItemId) return;
+  return elemWithShopItemId.getAttribute(attr);
 };
 
 export function decrementAddedItemCount(addedItemCount) {
@@ -29,6 +40,7 @@ export function addItemToCart(isItemAddedToCart) {
 }
 
 export function updateItem(id, items, cb, key = "addedItemCount") {
+  console.log(id);
   return items.map((item) => {
     if (item.id === id) {
       return { ...item, [key]: cb(item[key]) };
@@ -40,12 +52,25 @@ export function updateItem(id, items, cb, key = "addedItemCount") {
 export function updatedInputValue(e) {
   let updatedValue = getUpdatedInputValue(e);
 
-  return function modifyAddedItemCount() {
+  return function modifyAddedItemCount(addedItemCount) {
     const noStartWithZeroPattern = /^0([1-9])/g;
     if (updatedValue.match(noStartWithZeroPattern)) {
       updatedValue = updatedValue.replace(noStartWithZeroPattern, "$1");
     }
 
-    return updatedValue === "" ? 0 : parseInt(updatedValue);
+    const parseUpdatedValue = parseInt(updatedValue);
+    if(Number.isNaN(parseUpdatedValue)) return addedItemCount
+
+    return updatedValue === "" ? 0 : parseUpdatedValue;
   };
 }
+
+export const fetchData = async (url) => {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: Status ${response.status}`);
+  }
+
+  return response.json();
+};
