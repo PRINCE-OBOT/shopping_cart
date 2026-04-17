@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./header.module.css";
 
 import { NavLink, Outlet } from "react-router";
-import { addOtherProperty, fetchData, getId, updateItem } from "../../utils/utils";
+import { addOtherProductProperty, fetchData, getId, updateItem } from "../../utils/utils";
 
 export default function Header() {
   const [shopItem, setShopItem] = useState([]);
@@ -13,9 +13,9 @@ export default function Header() {
   ).length;
 
   useEffect(() => {
-    fetchData("https://fakestoreapi.com/products?limit=20")
+    fetchData("https://fakestoreapi.com/products?limit=8")
       .then((productData) => {
-        setShopItem(addOtherProperty(productData));
+        setShopItem(addOtherProductProperty(productData));
       })
       .catch((error) => {
         console.error("Error fetching product data:", error);

@@ -11,9 +11,9 @@ export function Empty({ text }) {
         width="896"
         height="747.97143"
         viewBox="0 0 896 747.97143"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
+        xmlnsXlink="http://www.w3.org/1999/xlink"
         role="img"
-        aria-label='Empty Cart'
+        aria-label="Empty Cart"
         artist="Katerina Limpitsouni"
         source="https://undraw.co/"
         className={styles.empty_cart_img}

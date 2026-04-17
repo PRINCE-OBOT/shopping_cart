@@ -9,6 +9,7 @@
   padding: var(--sz-sm) var(--sz-xlg) var(--sz-sm) var(--sz-sm);
   position: sticky;
   top: 0;
+  z-index: 2;
 }
 
 .logo {

@@ -1,4 +1,3 @@
-
 .shop_item {
   border: 1px solid var(--transparent-black-lg);
   padding: var(--sz-lg);
@@ -6,9 +5,17 @@
   display: flex;
   flex-direction: column;
   row-gap: var(--sz-xsm);
+  opacity: 0;
+  transform: translateY(100px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
 }
 
-
+.shop_item_visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .shop_item_img_wrapper {
   width: 100%;
@@ -97,4 +104,3 @@
   cursor: pointer;
   text-wrap: nowrap;
 }
-

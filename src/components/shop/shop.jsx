@@ -21,7 +21,7 @@ export default function Shop() {
     useOutletContext();
 
   return (
-    <section data-testid="shop_page">
+    <section data-testid="shop_page" className={styles.shop_page}>
       <div className={styles.shop_hero_page}>
         <h2 className={styles.summer}>Summer</h2>
         <h2 className={styles.collection}>The year collection</h2>
@@ -44,6 +44,7 @@ export default function Shop() {
                 index
               ) => (
                 <ShopItem
+                  key={id}
                   id={id}
                   title={title}
                   price={price}

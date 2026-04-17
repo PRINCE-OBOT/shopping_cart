@@ -1,4 +1,11 @@
-import { addItemToCart, decrementAddedItemCount, incrementAddedItemCount, toggleIsAddedItemCount, updatedInputValue } from "../../utils/utils";
+import { useEffect, useRef, useState } from "react";
+import {
+  addItemToCart,
+  decrementAddedItemCount,
+  incrementAddedItemCount,
+  toggleIsAddedItemCount,
+  updatedInputValue
+} from "../../utils/utils";
 import styles from "./ShopItem.module.css";
 
 import { Minus, Plus } from "lucide-react";
@@ -16,12 +23,34 @@ export function ShopItem({
   handleModifyAddedItemCount,
   index
 }) {
+  const ref = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   const focusInputRef = (input) => {
     if (input) input.focus();
   };
 
   return (
-    <li key={id} data-shop-item-id={id} className={styles.shop_item}>
+    <li
+      ref={ref}
+      data-shop-item-id={id}
+      className={`${styles.shop_item} ${styles[isVisible && "shop_item_visible"]}`}
+    >
       <div className={styles.shop_item_img_wrapper}>
         <img className={styles.shop_item_img} src={image} alt={title} />
       </div>
