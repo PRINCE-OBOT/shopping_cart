@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./header.module.css";
 
 import { NavLink, Outlet } from "react-router";
+import { addOtherProperty, fetchData, getId, updateItem } from "../../utils/utils";
 
 export default function Header() {
   const [shopItem, setShopItem] = useState([]);
@@ -12,8 +13,17 @@ export default function Header() {
   ).length;
 
   useEffect(() => {
+    fetchData("https://fakestoreapi.com/products?limit=20")
+      .then((productData) => {
+        setShopItem(addOtherProperty(productData));
+      })
+      .catch((error) => {
+        console.error("Error fetching product data:", error);
+      });
+  }, []);
+
+  useEffect(() => {
     const addItemCount = refAddedItemCount.current;
-    console.log(addItemCount)
     if (!addItemCount) return;
 
     addItemCount.classList.add(styles.fade_in);
@@ -22,6 +32,14 @@ export default function Header() {
       addItemCount.classList.remove(styles.fade_in);
     }, 1000);
   }, [lenOfAddedItemInCart]);
+
+  const handleModifyAddedItemCount = (
+    e,
+    modifierCallback,
+    key = "addedItemCount"
+  ) => {
+    setShopItem(updateItem(getId(e), shopItem, modifierCallback, key));
+  };
 
   return (
     <>
@@ -164,7 +182,7 @@ export default function Header() {
           </NavLink>
         </nav>
       </header>
-      <Outlet context={{ shopItem, setShopItem }} />
+      <Outlet context={{ shopItem, setShopItem, handleModifyAddedItemCount }} />
     </>
   );
 }

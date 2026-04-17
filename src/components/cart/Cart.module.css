@@ -1,0 +1,8 @@
+.cart_item_wrapper{
+    composes: shop_item_wrapper from "../shop/shop.module.css";
+}
+
+.cart_heading{
+    text-align: center;
+    padding-top: 20px;
+}

@@ -1,6 +1,6 @@
 import styles from "./shop.module.css";
 
-import {  LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 
 import { useEffect, useState } from "react";
 import {
@@ -16,32 +16,9 @@ import {
 import { useOutletContext } from "react-router";
 import { ShopItem } from "../ShopItem/ShopItem";
 
-
-
 export default function Shop() {
-  const { shopItem, setShopItem } = useOutletContext();
-
-  useEffect(() => {
-    fetchData("https://fakestoreapi.com/products?limit=3")
-      .then((productData) => {
-        setShopItem(addOtherProperty(productData));
-      })
-      .catch((error) => {
-        console.error("Error fetching product data:", error);
-      });
-  }, []);
-
-  const handleModifyAddedItemCount = (
-    e,
-    modifierCallback,
-    key = "addedItemCount"
-  ) => {
-    setShopItem(updateItem(getId(e), shopItem, modifierCallback, key));
-  };
-
-  function onDisplayItemCountClick() {
-    setIsDisplayAddedItemCountClick((prev) => !prev);
-  }
+  const { shopItem, setShopItem, handleModifyAddedItemCount } =
+    useOutletContext();
 
   return (
     <section data-testid="shop_page">
