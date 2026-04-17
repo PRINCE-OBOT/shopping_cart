@@ -44,6 +44,10 @@
   }
 }
 
+.cart_link{
+  position: relative;
+}
+
 .added_item_count {
   color: var(--black);
   background-color: var(--white);
@@ -53,16 +57,17 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
   border-radius: 50%;
   font-weight: 900;
   position: absolute;
-  bottom: 38px;
-  right: 62px;
+  bottom: 24px;
+  right: 38px;
 }
 
 .fade_in {
   background-color: rgb(134, 9, 9) ;
-  color: var(--white);
+  color: var(--transparent-white-xsm);
 }
 
 

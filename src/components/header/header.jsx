@@ -126,7 +126,7 @@ export default function Header() {
             </svg>
             Shop
           </NavLink>
-          <NavLink to="cart">
+          <NavLink to="cart" className={styles.cart_link}>
             {lenOfAddedItemInCart ? (
               <p className={styles.added_item_count} ref={refAddedItemCount}>
                 {lenOfAddedItemInCart}

@@ -1,6 +1,6 @@
 import styles from "./shop.module.css";
 
-import { Minus, House, Plus, LoaderCircle } from "lucide-react";
+import {  LoaderCircle } from "lucide-react";
 
 import { useEffect, useState } from "react";
 import {
@@ -10,13 +10,13 @@ import {
   fetchData,
   getId,
   incrementAddedItemCount,
-  toggleIsAddedItemCount,
   updatedInputValue,
   updateItem
 } from "../../utils/utils";
 import { useOutletContext } from "react-router";
+import { ShopItem } from "../ShopItem/ShopItem";
 
-const currencySymbol = "$";
+
 
 export default function Shop() {
   const { shopItem, setShopItem } = useOutletContext();
@@ -39,13 +39,9 @@ export default function Shop() {
     setShopItem(updateItem(getId(e), shopItem, modifierCallback, key));
   };
 
-  function handleIsDisplayAddedItemCountClick() {
+  function onDisplayItemCountClick() {
     setIsDisplayAddedItemCountClick((prev) => !prev);
   }
-
-  const focusInputRef = (input) => {
-    if (input) input.focus();
-  };
 
   return (
     <section data-testid="shop_page">
@@ -70,97 +66,17 @@ export default function Shop() {
                 },
                 index
               ) => (
-                <li
-                  key={id}
-                  data-shop-item-id={id}
-                  className={styles.shop_item}
-                >
-                  <div className={styles.shop_item_img_wrapper}>
-                    <img
-                      className={styles.shop_item_img}
-                      src={image}
-                      alt={title}
-                    />
-                  </div>
-                  <div className={styles.shop_item_info_wrapper}>
-                    <p className={styles.shop_item_title}>{title}</p>
-                    <p className={styles.shop_item_price}>
-                      {currencySymbol}
-                      {price}
-                    </p>
-                  </div>
-                  <div className={styles.shop_item_action_wrapper}>
-                    <div className={styles.inc_and_dec_wrapper}>
-                      <button
-                        data-testid={`decrement_add_item_${index}`}
-                        onClick={(e) =>
-                          handleModifyAddedItemCount(e, decrementAddedItemCount)
-                        }
-                      >
-                        <Minus stroke="black" />
-                      </button>
-                      {isAddedItemCountClick ? (
-                        <input
-                          type="text"
-                          className={styles.inp_added_item_count}
-                          value={addedItemCount}
-                          data-display-added-item
-                          ref={focusInputRef}
-                          data-testid={`input_add_item_${index}`}
-                          onChange={(e) => {
-                            // After updating the input value, `updatedInputValue` will return a callback `modifyAddedItem`
-                            // that will return the updated value to the shop item list
-                            const modifyAddedItemCount = updatedInputValue(e);
-                            handleModifyAddedItemCount(e, modifyAddedItemCount);
-                          }}
-                          onBlur={(e) => {
-                            handleModifyAddedItemCount(
-                              e,
-                              toggleIsAddedItemCount,
-                              "isAddedItemCountClick"
-                            );
-                          }}
-                        />
-                      ) : (
-                        <p
-                          className={styles.display_added_item_count}
-                          data-testid={`display_add_item_${index}`}
-                          onClick={(e) => {
-                            handleModifyAddedItemCount(
-                              e,
-                              toggleIsAddedItemCount,
-                              "isAddedItemCountClick"
-                            );
-                          }}
-                        >
-                          {addedItemCount}
-                        </p>
-                      )}
-
-                      <button
-                        data-testid={`increment_add_item_${index}`}
-                        onClick={(e) =>
-                          handleModifyAddedItemCount(e, incrementAddedItemCount)
-                        }
-                      >
-                        <Plus stroke="black" />
-                      </button>
-                    </div>
-                    <button
-                      className={styles.add_to_cart_btn}
-                      data-testid={`add_to_cart_${index}`}
-                      onClick={(e) => {
-                        handleModifyAddedItemCount(
-                          e,
-                          addItemToCart,
-                          "isItemAddedToCart"
-                        );
-                      }}
-                    >
-                      {isItemAddedToCart ? "Remove from" : "Add to"} Cart
-                    </button>
-                  </div>
-                </li>
+                <ShopItem
+                  id={id}
+                  title={title}
+                  price={price}
+                  addedItemCount={addedItemCount}
+                  image={image}
+                  isItemAddedToCart={isItemAddedToCart}
+                  isAddedItemCountClick={isAddedItemCountClick}
+                  handleModifyAddedItemCount={handleModifyAddedItemCount}
+                  index={index}
+                />
               )
             )
           ) : (
