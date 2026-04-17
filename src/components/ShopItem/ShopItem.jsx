@@ -26,6 +26,7 @@ export function ShopItem({
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
+  // comment this useEffect to pass all test, because it is not mocked yet
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
