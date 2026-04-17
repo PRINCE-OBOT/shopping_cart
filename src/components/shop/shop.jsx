@@ -5,7 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   addItemToCart,
-  addOtherProperty,
+  addOtherProductProperty,
   decrementAddedItemCount,
   fetchData,
   getId,

@@ -5,7 +5,7 @@ import styles from "./Cart.module.css";
 import { useOutletContext } from "react-router";
 
 export default function Cart() {
-  const { shopItem, setShopItem, handleModifyAddedItemCount } =
+  const { shopItem, handleModifyAddedItemCount } =
     useOutletContext();
 
   const shopItemInCart = shopItem.filter((item) => item.isItemAddedToCart);
@@ -13,7 +13,7 @@ export default function Cart() {
   return (
     <section data-testid="cart_page">
       <h1 className={styles.cart_heading}>YOUR CART</h1>
-      <div className={styles.cart_item_wrapper}>
+      <div className={styles.cart_item_wrapper} data-testid="cart_item_wrapper">
         {shopItemInCart.length ? (
           shopItemInCart.map(
             (

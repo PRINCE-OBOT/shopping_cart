@@ -1,3 +1,5 @@
+import shopItemImg from "../assets/imgs/hero_page_image.jpg";
+
 export const setId = (lists) => {
   return lists.map((list) => {
     list.id = crypto.randomUUID();
@@ -5,8 +7,21 @@ export const setId = (lists) => {
   });
 };
 
-export const addOtherProperty = (productData) => {
-  return productData.map((data) => {
+export const productData = [
+  {
+    title: "Wonderful",
+    price: 45,
+    image: shopItemImg
+  },
+  {
+    title: "Great",
+    price: 34,
+    image: shopItemImg
+  }
+];
+
+export const addOtherProductProperty = (products) => {
+  return products.map((data) => {
     return {
       ...data,
       id: crypto.randomUUID(),

@@ -1,5 +1,3 @@
-import shopItemImg from "../assets/imgs/hero_page_image.jpg";
-
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -7,26 +5,13 @@ import userEvent from "@testing-library/user-event";
 import routes from "../routes";
 import App from "../App";
 
-import { addOtherProperty } from "../utils/utils";
-
-const productData = [
-  {
-    title: "Wonderful",
-    price: 45,
-    image: shopItemImg
-  },
-  {
-    title: "Great",
-    price: 34,
-    image: shopItemImg
-  }
-];
+import { addOtherProductProperty, productData } from "../utils/utils";
 
 beforeEach(async () => {
   global.fetch = vi.fn(() =>
     Promise.resolve({
       ok: true,
-      json: () => addOtherProperty(productData)
+      json: () => addOtherProductProperty(productData)
     })
   );
 
@@ -70,8 +55,8 @@ describe("Validate modifying added item count using input", () => {
 
   it("Pasting 0's should return the previous number", async () => {
     const inputAddItemCount = await screen.findByTestId("input_add_item_0");
-    await userEvent.click(inputAddItemCount)
-    await userEvent.keyboard('{Control>}a{/Control}')
+    await userEvent.click(inputAddItemCount);
+    await userEvent.keyboard("{Control>}a{/Control}");
     await userEvent.paste("00000");
 
     expect(inputAddItemCount.value).toBe("1");
@@ -82,7 +67,7 @@ describe("Validate modifying added item count using input", () => {
     await userEvent.type(inputAddItemCount, "9");
     await userEvent.keyboard("{Backspace}");
 
-    expect(inputAddItemCount.value).toBe("1")
+    expect(inputAddItemCount.value).toBe("1");
   });
 });
 
