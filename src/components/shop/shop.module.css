@@ -29,6 +29,11 @@
   row-gap: var(--sz-xsm);
 }
 
+.shop_item_heading {
+  text-align: center;
+  padding-top: 50px;
+}
+
 .shop_item_wrapper {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
@@ -51,8 +56,6 @@
 .shop_item_img {
   object-fit: cover;
   height: 100%;
-}
-.shop_item_info_wrapper {
 }
 
 .shop_item_action_wrapper {
@@ -127,10 +130,10 @@
   text-wrap: nowrap;
 }
 
-.loading_shop_item_wrapper{
+.loading_shop_item_wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: 50px;
+  padding-top: 10px;
   font-weight: 900;
 }

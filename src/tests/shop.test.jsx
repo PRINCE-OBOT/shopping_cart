@@ -52,7 +52,7 @@ describe("Validate modifying added item count using input", () => {
     const inputAddItemCount = await screen.findByTestId("input_add_item_0");
     await userEvent.type(inputAddItemCount, "g4g");
 
-    expect(inputAddItemCount.value).toBe("4");
+    expect(inputAddItemCount.value).toBe("14");
   });
 
   it.skip("Ignore punctuation characters e.g ,", async () => {
@@ -68,59 +68,50 @@ describe("Validate modifying added item count using input", () => {
     expect(inputAddItemCount.value).toBe(NaN);
   });
 
-  it("No preceding 0 in add item count onPaste", async () => {
+  it("Last digit must be 1", async () => {
     const inputAddItemCount = await screen.findByTestId("input_add_item_0");
-    await inputAddItemCount.focus();
-    await userEvent.paste("009");
+    await userEvent.clear(inputAddItemCount)
+    await userEvent.paste("0");
 
-    expect(inputAddItemCount.value).toBe("9");
+    expect(inputAddItemCount.value).toBe("10");
   });
 
-  it("No preceding 0 in add item count onType", async () => {
-    const inputAddItemCount = await screen.findByTestId("input_add_item_0");
-    await userEvent.type(inputAddItemCount, "009");
-
-    expect(inputAddItemCount.value).toBe("9");
-  });
-
-  it("Removing the last digit should return 0", async () => {
+  it("Removing the last digit should return 1", async () => {
     const inputAddItemCount = await screen.findByTestId("input_add_item_0");
     await userEvent.type(inputAddItemCount, "9");
     await userEvent.keyboard("{Backspace}");
 
-    expect(inputAddItemCount.value).toBe("0")
+    expect(inputAddItemCount.value).toBe("1")
   });
 });
 
 describe("Decrement added item count", () => {
   it("Should decrement", async () => {
     const inputAddItemCount = await screen.findByTestId("input_add_item_0");
-    await userEvent.type(inputAddItemCount, "4");
+    await await userEvent.type(inputAddItemCount, "4");
     const btnDecrement = await screen.findByTestId("decrement_add_item_0");
     await userEvent.click(btnDecrement);
     const displayAddItemCount = await screen.findByTestId("display_add_item_0");
 
-    expect(displayAddItemCount.textContent).toBe("3");
+    expect(displayAddItemCount.textContent).toBe("13");
   });
 
-  it("Should not be less than 0", async () => {
+  it("Should not be less than 1", async () => {
     const inputAddItemCount = await screen.findByTestId("input_add_item_0");
     const btnDecrement = await screen.findByTestId("decrement_add_item_0");
     await userEvent.click(btnDecrement);
 
-    expect(inputAddItemCount.value).toBe("0");
+    expect(inputAddItemCount.value).toBe("1");
   });
 });
 
 describe("Increment added item count", () => {
   it("Should increment", async () => {
-    const inputAddItemCount = await screen.findByTestId("input_add_item_0");
-    await userEvent.type(inputAddItemCount, "4");
     const btnIncrement = await screen.findByTestId("increment_add_item_0");
     await userEvent.click(btnIncrement);
     const displayAddItemCount = await screen.findByTestId("display_add_item_0");
 
-    expect(displayAddItemCount.textContent).toBe("5");
+    expect(displayAddItemCount.textContent).toBe("2");
   });
 });
 

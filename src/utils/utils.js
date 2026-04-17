@@ -10,7 +10,7 @@ export const addOtherProperty = (productData) => {
     return {
       ...data,
       id: crypto.randomUUID(),
-      addedItemCount: 0,
+      addedItemCount: 1,
       isAddedItemCountClick: false,
       isItemAddedToCart: false
     };
@@ -29,7 +29,7 @@ export const getId = (e, attr = "data-shop-item-id") => {
 };
 
 export function decrementAddedItemCount(addedItemCount) {
-  return addedItemCount === 0 ? addedItemCount : addedItemCount - 1;
+  return addedItemCount === 1 ? addedItemCount : addedItemCount - 1;
 }
 
 export function toggleIsAddedItemCount(isAddedItemCountClick) {
@@ -57,7 +57,7 @@ export function updatedInputValue(e) {
   let updatedValue = getUpdatedInputValue(e).trim("");
 
   return function modifyAddedItemCount(addedItemCount) {
-    if (updatedValue === "") return 0;
+    if (updatedValue === "") return 1;
 
     const noStartWithZeroPattern = /^0([1-9])/g;
     if (updatedValue.match(noStartWithZeroPattern)) {

@@ -53,6 +53,7 @@ export default function Shop() {
         <h2 className={styles.collection}>The year collection</h2>
       </div>
       <div>
+        <h1 className={styles.shop_item_heading}>Shop Item</h1>
         <div className={styles.shop_item_wrapper}>
           {shopItem.length ? (
             shopItem.map(
@@ -163,14 +164,11 @@ export default function Shop() {
             )
           ) : (
             <div className={styles.loading_shop_item_wrapper}>
-
               <svg
                 width="48"
                 height="48"
                 viewBox="0 0 50 50"
                 xmlns="http://www.w3.org/2000/svg"
-                class="loading-address-data hide"
-                data-loading-address-data="icon"
               >
                 <circle
                   cx="25"
