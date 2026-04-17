@@ -13,7 +13,7 @@ export default function Header() {
   ).length;
 
   useEffect(() => {
-    fetchData("https://fakestoreapi.com/products?limit=8")
+    fetchData("https://fakestoreapi.com/products?limit=15")
       .then((productData) => {
         setShopItem(addOtherProductProperty(productData));
       })

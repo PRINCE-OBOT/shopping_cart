@@ -17,11 +17,11 @@
   flex: 1;
   justify-content: center;
   row-gap: var(--sz-lg);
-  padding-left: 100px;
+  padding-left: 30px;
 }
 
 .heading {
-  font-size: 3.5rem;
+  font-size: 3rem;
   color: var(--transparent-white-xsm);
 }
 
