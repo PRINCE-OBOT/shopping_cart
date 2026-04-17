@@ -1,8 +1,28 @@
+import { useEffect, useRef, useState } from "react";
 import styles from "./header.module.css";
 
 import { NavLink, Outlet } from "react-router";
 
 export default function Header() {
+  const [shopItem, setShopItem] = useState([]);
+  const refAddedItemCount = useRef(null);
+
+  const lenOfAddedItemInCart = shopItem.filter(
+    (item) => item.isItemAddedToCart
+  ).length;
+
+  useEffect(() => {
+    const addItemCount = refAddedItemCount.current;
+    console.log(addItemCount)
+    if (!addItemCount) return;
+
+    addItemCount.classList.add(styles.fade_in);
+
+    setTimeout(() => {
+      addItemCount.classList.remove(styles.fade_in);
+    }, 1000);
+  }, [lenOfAddedItemInCart]);
+
   return (
     <>
       <header className={styles.heading}>
@@ -107,6 +127,13 @@ export default function Header() {
             Shop
           </NavLink>
           <NavLink to="cart">
+            {lenOfAddedItemInCart ? (
+              <p className={styles.added_item_count} ref={refAddedItemCount}>
+                {lenOfAddedItemInCart}
+              </p>
+            ) : (
+              ""
+            )}
             <svg
               width="120"
               height="120"
@@ -137,7 +164,7 @@ export default function Header() {
           </NavLink>
         </nav>
       </header>
-      <Outlet />
+      <Outlet context={{ shopItem, setShopItem }} />
     </>
   );
 }

@@ -68,12 +68,13 @@ describe("Validate modifying added item count using input", () => {
     expect(inputAddItemCount.value).toBe(NaN);
   });
 
-  it("Last digit must be 1", async () => {
+  it("Pasting 0's should return the previous number", async () => {
     const inputAddItemCount = await screen.findByTestId("input_add_item_0");
-    await userEvent.clear(inputAddItemCount)
-    await userEvent.paste("0");
+    await userEvent.click(inputAddItemCount)
+    await userEvent.keyboard('{Control>}a{/Control}')
+    await userEvent.paste("00000");
 
-    expect(inputAddItemCount.value).toBe("10");
+    expect(inputAddItemCount.value).toBe("1");
   });
 
   it("Removing the last digit should return 1", async () => {

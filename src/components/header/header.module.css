@@ -7,6 +7,8 @@
   composes: primary from "../../utils/utils.module.css";
   align-items: center;
   padding: var(--sz-sm) var(--sz-xlg) var(--sz-sm) var(--sz-sm);
+  position: sticky;
+  top: 0;
 }
 
 .logo {
@@ -41,3 +43,26 @@
     }
   }
 }
+
+.added_item_count {
+  color: var(--black);
+  background-color: var(--white);
+  transition: 300ms;
+  height: 15px;
+  width: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-weight: 900;
+  position: absolute;
+  bottom: 38px;
+  right: 62px;
+}
+
+.fade_in {
+  background-color: rgb(134, 9, 9) ;
+  color: var(--white);
+}
+
+

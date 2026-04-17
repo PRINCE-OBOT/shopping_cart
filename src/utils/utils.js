@@ -58,8 +58,9 @@ export function updatedInputValue(e) {
 
   return function modifyAddedItemCount(addedItemCount) {
     if (updatedValue === "") return 1;
+    if (updatedValue.match(/^0+$/)) return addedItemCount;
 
-    const noStartWithZeroPattern = /^0([1-9])/g;
+    const noStartWithZeroPattern = /^0+([1-9])/g;
     if (updatedValue.match(noStartWithZeroPattern)) {
       updatedValue = updatedValue.replace(noStartWithZeroPattern, "$1");
     }

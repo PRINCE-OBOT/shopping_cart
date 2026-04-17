@@ -14,11 +14,12 @@ import {
   updatedInputValue,
   updateItem
 } from "../../utils/utils";
+import { useOutletContext } from "react-router";
 
 const currencySymbol = "$";
 
 export default function Shop() {
-  const [shopItem, setShopItem] = useState([]);
+  const { shopItem, setShopItem } = useOutletContext();
 
   useEffect(() => {
     fetchData("https://fakestoreapi.com/products?limit=3")
@@ -179,7 +180,6 @@ export default function Shop() {
                   strokeWidth="5"
                   strokeLinecap="round"
                   strokeDasharray="90 60"
-                  class="circle"
                 >
                   <animateTransform
                     attributeName="transform"
